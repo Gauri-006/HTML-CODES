@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Background Image on Click</title>
+<style>
+body{
+font-family: Arial;
+text-align: center;
+margin: 0;
+height: 100vh;
+/* Center content */
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+/* Background settings */
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+transition: background-image 0.5s ease-in-out;
+}
+h1{
+color: white;
+text-shadow: 2px 2px 5px black;
+}
+button{
+padding: 12px 25px;
+font-size: 16px;
+cursor: pointer;
+border: none;
+border-radius: 8px;
+background-color: black;
+color: white;
+}
+button:hover{
+background-color: #333;
+}
+</style>
+</head>
+<body>
+<h1>Click to see your next favourate SUPERHERO!!!</h1>
+<button onclick="changeBackground()">Click Me</button>
+
+<script>
+function changeBackground(){
+let images = [
+"https://miro.medium.com/1*OUIH2o1wA-Pme_140LZ5mg.jpeg",
+"https://i.ytimg.com/vi/2OcA0xX-Paw/hq720.jpg",
+
+"https://static0.moviewebimages.com/wordpress/wp-
+content/uploads/article/JCw7l8irLEa2I05qGk9eHTs3STlO13.jpg",
+
+"https://cdn.wccftech.com/wp-content/uploads/2021/11/WCCFmarvelsavengers32-1.jpg"
+];
+let randomIndex = Math.floor(Math.random() * images.length);
+document.body.style.backgroundImage = "url('" + images[randomIndex] + "')";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #808080, #a9a9a9);
+            margin: 0;
+        }
+        .container {
+            width: 400px;
+            margin: 100px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 15px black;
+        }
+        h2 {
+            text-align: center;
+        }
+        label {
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #successPage {
+            display: none;
+            text-align: center;
+        }
+        #backBtn {
+            background-color: green;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Form Page -->
+    <div id="formPage">
+        <h2>Registration Form</h2>
+        <form id="myForm">
+
+            <label>Name:</label>
+            <input type="text" id="name" required>
+
+            <label>Email:</label>
+            <input type="email" id="email" required>
+
+            <label>Date of Birth:</label>
+            <input type="date" id="dob" required>
+
+            <label>Phone Number:</label>
+            <input type="tel" id="phone" required pattern="[0-9]{10}" placeholder="10 digit number">
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <!-- Success Page -->
+    <div id="successPage">
+        <h2>Registration Successful!</h2>
+        <p id="displayData"></p>
+        <button id="backBtn" onclick="goBack()">Return to First Page</button>
+    </div>
+
+</div>
+
+<script>
+    document.getElementById("myForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+        let dob = document.getElementById("dob").value;
+        let phone = document.getElementById("phone").value;
+
+        document.getElementById("displayData").innerHTML =
+            "<strong>Name:</strong> " + name + "<br>" +
+            "<strong>Email:</strong> " + email + "<br>" +
+            "<strong>Date of Birth:</strong> " + dob + "<br>" +
+            "<strong>Phone:</strong> " + phone;
+
+        document.getElementById("formPage").style.display = "none";
+        document.getElementById("successPage").style.display = "block";
+    });
+
+    function goBack() {
+        document.getElementById("formPage").style.display = "block";
+        document.getElementById("successPage").style.display = "none";
+        document.getElementById("myForm").reset();
+    }
+</script>
+
+</body>
+</html>
